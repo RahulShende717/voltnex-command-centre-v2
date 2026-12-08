@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/gem-tenders.js": { "maxDuration": 60 },
+    "api/gem-tenders-scheduled.js": { "maxDuration": 60 }
+  },
+  "crons": [
+    { "path": "/api/gem-tenders-scheduled", "schedule": "30 0 * * *" }
+  ],
+  "rewrites": [
+    { "source": "/((?!api/|assets/|catalogues/).*)", "destination": "/index.html" }
+  ]
+}
